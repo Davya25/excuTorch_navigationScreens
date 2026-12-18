@@ -1,0 +1,105 @@
+************************ NAVIGATION SCREENS *********************************
+
+//create the app using the below 
+1.npx create-expo-app@latest --template
+2. cd filename
+
+// install the below 
+3. npm install react-native-vision-camera
+4. npm install react-native-nitro-modules react-native-nitro-image
+5. npx expo install react-native-screens react-native-safe-area-context react-native-gesture-handler
+6. npm install @react-navigation/native
+7. npm install @react-navigation/stack
+
+// add the below in app.json
+
+        {
+        "ios": {
+            "infoPlist": {
+            "NSCameraUsageDescription": "$(PRODUCT_NAME) needs access to your Camera to capture photos and videos.",
+            "NSMicrophoneUsageDescription": "$(PRODUCT_NAME) needs access to your Microphone to record audio for video recordings.",
+            }
+        },
+        "android": {
+            "permissions": ["android.permission.CAMERA", "android.permission.RECORD_AUDIO"]
+        }
+        }
+
+// run the below commands for prebuild
+npx expo prebuild
+npx expo run:android
+--------------------------------------------------------------------------------------------
+VISION CAMERA SCREEN
+screen name: VisionCameraScreen.js
+
+//install the below
+    npx expo install expo-media-library
+
+--------------------------------------------------------------------------------------------
+Native Face Detector Screen
+screen name: NativeFaceDetectorScreen.js
+
+//install the below
+npm install react-native-vision-camera-face-detector
+---------------------------------------------------------------------------------------------
+Random Action Challenge Screen
+screen name: RandomActionChallengeScreen.js
+
+------------------------------------------------------------------------------------------------
+Image Classification Screen
+screen name: ImageClassificationScreen.js
+
+//install the below
+npx expo install expo-image-picker
+npm i react-native-executorch
+npm install expo-image-manipulator 
+npm install react-native-blob-util@1.2.0
+npm install react-native-reanimated@4.7.1 @shopify/react-native-skia@2.14.0
+
+--------------------------------------------------------------------------------------------
+Optical Character Recognition Screen
+screen name:Optical Character Recognition Screen.js
+
+// install the below
+npm ls react-native-executorch
+
+---------------------------------------------------------------------------------------------------
+ImageInpaintingScreen
+
+//install the below
+npx expo install react-native-svg
+npx expo install expo-image-picker
+npx expo install react-native-worklets
+
+-----------------------------------------------------------------------------------------------------
+    CameraIntegrationScreen.js
+
+        //install the below
+        npm install react-native-executorch react-native-vision-camera react-native-vision-camera-resizer react-native-vision-camera-worklets react-native-worklets react-native-nitro-modules react-native-nitro-image
+
+
+        //app.js
+
+        import React from 'react';
+        import CameraIntegrationScreen from './CameraIntegrationScreen';
+
+        export default function App() {
+        return <CameraIntegrationScreen />;
+        }
+
+        //app.json
+                {
+        "expo": {
+            "newArchEnabled": true,
+            "android": {
+            "permissions": [
+                "android.permission.CAMERA"
+            ]
+            },
+            "ios": {
+            "infoPlist": {
+                "NSCameraUsageDescription": "This app uses the camera for real-time object detection."
+            }
+            }
+        }
+        }
